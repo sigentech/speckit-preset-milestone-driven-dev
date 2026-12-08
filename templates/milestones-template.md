@@ -34,7 +34,7 @@
 | --- | --- |
 | 分支模型 | main（发布）/ develop（集成交互）/ feature/Mx（里程碑开发）/ fix/…（修复） |
 | 并行规则 | 无相互依赖的里程碑可同时开 feature 分支；合并顺序按依赖 DAG 拓扑序 |
-| 合流时机 | feature/Mx 验收全过 → 并入 develop 与 main（speckit.release） |
+| 合流时机 | 功能完成仅提交/推送 feature/Mx；里程碑验收全过后由 speckit.release 合并到 develop，main 默认不变 |
 | 防漂移 | 活跃 feature 分支每周（或 develop 有合并后）同步一次 develop |
 
 ---

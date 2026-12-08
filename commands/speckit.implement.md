@@ -38,4 +38,4 @@ handoffs:
 
 - 里程碑范围外的功能不得在本文实现（发现"顺手能做"的相邻功能 → 记入 milestones 变更候选，不在本分支做）
 - converge 未报告 `Converged` 时不得进入正式验收
-- 验收报告生成前不得并入 develop/main
+- 本流程中的实现提交只留在当前 `feature/Mx` 并可推送该分支；不得因单项功能完成而合并到 develop/main。合并只由验收后的 `speckit.release` 执行，且默认只合并到 develop。

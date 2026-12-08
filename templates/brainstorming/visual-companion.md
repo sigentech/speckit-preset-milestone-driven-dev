@@ -59,6 +59,16 @@ without repeating it.
 
 **Launching the server by platform:**
 
+**macOS:**
+
+macOS is supported through the system Bash and Node.js. Install Node.js and make sure `node` is on `PATH`, then run the same launcher:
+
+```bash
+bash scripts/start-server.sh --project-dir /path/to/project --open
+```
+
+Stop it with `bash scripts/stop-server.sh "$SESSION_DIR"`. The launcher uses POSIX process management on macOS; no Windows-specific shell is needed.
+
 **Claude Code:**
 ```bash
 # Default mode works — the script backgrounds the server itself.

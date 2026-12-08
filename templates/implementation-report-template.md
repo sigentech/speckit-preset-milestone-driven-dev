@@ -95,7 +95,7 @@
 - [ ] 全部 AC 项标记"通过"
 - [ ] 提交本报告与全部产物：`git add -A && git commit -m "docs: Mx 实现与验收报告"`
 - [ ] 推送远程：`git push origin feature/Mx`
-- [ ] 运行 `speckit.release`（并入 develop 与 main、打 tag、更新里程碑状态）
+- [ ] 运行 `speckit.release`（合并到 develop、打 tag、更新里程碑状态；main 默认不变）
 
 ## 六、产物位置速查
 

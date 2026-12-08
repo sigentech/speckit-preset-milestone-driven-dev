@@ -1,6 +1,6 @@
 # Milestone-Driven Development Workflow（里程碑驱动开发工作流）
 
-![Version](https://img.shields.io/badge/Version-v1.6.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.7.0-blue?style=for-the-badge)
 ![spec-kit](https://img.shields.io/badge/spec--kit-%3E%3D1.0.9-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -12,9 +12,24 @@
 
 | | |
 | --- | --- |
-| 版本 | 1.6.0（[CHANGELOG](CHANGELOG.md)） |
+| 版本 | 1.7.0（[CHANGELOG](CHANGELOG.md)） |
 | 要求 | spec-kit CLI >= 1.0.9 |
 | 许可证 | [MIT](LICENSE) |
+
+## Windows 与 macOS
+
+工作流产物与操作系统无关。macOS 可在所选 Agent 集成中使用 spec-kit；可选的 brainstorm 可视化伴侣使用系统 Bash 和 Node.js（确保 `node` 位于 `PATH`）。Windows 使用 Agent 支持的 Bash 环境运行 `.sh` 脚本（可使用 Git Bash）。
+
+### 活跃项目在 Windows 与 macOS 之间迁移
+
+1. 提交并推送当前分支，包含 `.specify/` 工作流产物和 `AGENTS.md`。
+2. 在新设备克隆同一仓库并切换到目标分支。
+3. 安装该设备所需的 CLI/运行时（spec-kit、所选 Agent；使用可视化伴侣时还需 Node.js）。
+4. 执行 `specify init --here --integration <agent>`，然后使用 `specify preset add --from ...` 安装或更新 preset。
+5. 运行 `/speckit.setup` 刷新导航提醒块。该命令可重复运行，只替换标记块内内容。
+6. 按已提交的里程碑和 spec 状态继续开发。迁移时不要重新运行 `speckit.milestones init`。
+
+Preset 不保存依赖操作系统的进度。将里程碑计划、规格、报告和 AGENTS.md 纳入版本控制；依赖、缓存和运行中的服务状态保留在各自设备。
 
 ## 它解决什么
 
@@ -35,7 +50,7 @@
 
 ~~~bash
 # 方式 A：从 GitHub 发布包安装（推荐）
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.6.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
 
 # 方式 B：本地目录安装（开发/调试）
 specify preset add --dev /path/to/speckit-preset-milestone-driven-dev
@@ -62,7 +77,7 @@ git checkout -b develop && git push -u origin develop
 
 # 2. 初始化 spec-kit 并安装本 preset
 specify init --here --integration codex      # 或 claude / copilot 等
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.6.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
 
 # 3. 注入 AGENTS.md 工作流领航提醒（Agent 每次回复末尾提示下一步）
 /speckit.setup
@@ -111,7 +126,7 @@ flowchart TD
         R --> S{"用户逐项人工验收"}
         S -->|不通过：按根因路由| U
         U --> P
-        S -->|全过| T["/speckit.release<br/>并入 develop+main，打 tag v0.Mx.0<br/>Demo 归档，里程碑置 done"]
+        S -->|全过| T["/speckit.release<br/>并入 develop、打 tag v0.Mx.0（main 不变）<br/>Demo 归档，里程碑置 done"]
     end
     T --> V["回顾评审<br/>/speckit.milestones add/revise"]
     V --> F
@@ -137,7 +152,7 @@ flowchart TD
 | 9 | speckit.converge | spec-kit 核心收敛结果 | 追加任务则回到 implement；循环 implement → converge 直到 `Converged` |
 | 10 | speckit.simulate-acceptance（可选） | `specs/NNN-mX-短名/acceptance-simulation.md` | 来源键与判据指纹均认证；`AI_FAIL` 阻止验收；baseline 过期退回全人工 |
 | 11 | speckit.acceptance | `specs/NNN-mX-短名/implementation-report.md` 并推送远程 | 代码已 `Converged`；验证前后快照一致；**用户逐项确认剩余人工项** |
-| 12 | speckit.release | 并入 develop+main、tag `v0.Mx.0`、推送、Demo 归档、milestones 置 done | 验收项全"通过" |
+| 12 | speckit.release | 并入 develop、tag `v0.Mx.0`（main 不变）、推送、Demo 归档、milestones 置 done | 验收项全"通过" |
 
 **里程碑密度原则**：一个里程碑实现一个功能模块；独立可验收；规模 S ≤1 周 / M 1~3 周（L 须书面说明）；先地基后上层。明细字段含优先级（MoSCoW）与用户旅程（3~7 步，prototype 屏清单与验收项由此拆解）。
 
@@ -155,7 +170,7 @@ flowchart TD
 
 **DevOps 迭代路径**：里程碑文件即"计划板"（add/revise + 变更日志）；已 done 里程碑的功能增强一律 add 新里程碑，不改历史；回顾评审后规划下一轮。禁止绕过里程碑直接 specify。
 
-**Bug 修复双路径**：开发中→直接在 feature/Mx 修；已发布单里程碑→`fix/Mx-短名`（→develop+main）；跨里程碑/共享层→`fix/cross-短名`（→develop+main+全部活跃 feature，未传播完不得开新里程碑）；main 紧急→`hotfix/短名`。铁律：先写回归测试再修；最小改动；暴露规格错误时按 rectify 路由回补规格。
+**Bug 修复双路径**：开发中→直接在 feature/Mx 修；已发布单里程碑→`fix/Mx-短名`（→develop）；跨里程碑/共享层→`fix/cross-短名`（→develop+全部活跃 feature，未传播完不得开新里程碑）；main 紧急→`hotfix/短名`。铁律：先写回归测试再修；最小改动；暴露规格错误时按 rectify 路由回补规格。
 
 **实现与验收报告**：converge 清零后由正式验收生成 `implementation-report.md`（实现概述/自动化验证/技术决策/可选模拟状态与证据/**逐项人工验收操作指南**/产物速查）；报告随 docs 提交并推送远程；验收项全"通过"方可 release。
 
@@ -190,7 +205,7 @@ flowchart TD
 │   ├── speckit.implement.md        （覆盖）门禁+收尾接核心 converge
 │   ├── speckit.simulate-acceptance.md  可选、证据驱动的预验收
 │   ├── speckit.acceptance.md       实现与验收报告
-│   ├── speckit.release.md          合流发布（feature/Mx→develop→main）
+│   ├── speckit.release.md          合流发布（feature/Mx→develop；main 默认不变）
 │   ├── speckit.hotfix.md           bug 修复双路径
 │   ├── speckit.grill.md            （旁路）设计树拷问式深挖，任意环节可用
 │   └── speckit.brainstorm.md       （旁路）对话式头脑风暴 → 批准后路由回主线

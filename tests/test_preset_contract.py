@@ -170,7 +170,7 @@ class PresetContractTests(unittest.TestCase):
         readme_en = self.read("README.md")
         readme_zh = self.read("README.zh-CN.md")
 
-        self.assertIn('version: "1.6.0"', manifest)
+        self.assertIn('version: "1.7.0"', manifest)
         self.assertIn('speckit_version: ">=1.0.9"', manifest)
         self.assertIn(".auxiliary/docs/specs-analysis-repo/", manifest)
         self.assertEqual(manifest.count('type: "command"'), 15)
@@ -178,7 +178,7 @@ class PresetContractTests(unittest.TestCase):
         self.assertIn('name: "speckit.simulate-acceptance"', manifest)
         self.assertIn('name: "acceptance-simulation-template"', manifest)
         for text in (readme_en, readme_zh):
-            self.assertIn("v1.6.0", text)
+            self.assertIn("v1.7.0", text)
             self.assertIn("/speckit.converge", text)
             self.assertIn("/speckit.simulate-acceptance", text)
             self.assertIn(".auxiliary", text)
@@ -582,7 +582,7 @@ class PresetContractTests(unittest.TestCase):
             acceptance_preconditions.index("先扫描 `AI_FAIL`"),
         )
 
-        self.assertIn("speckit-preset:milestone-driven-dev v1.6.0", navigator)
+        self.assertIn("speckit-preset:milestone-driven-dev v1.7.0", navigator)
         self.assertIn("/speckit.converge", navigator)
         self.assertIn("/speckit.simulate-acceptance", navigator)
         self.assertIn("需人工", navigator)

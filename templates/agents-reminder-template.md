@@ -1,4 +1,4 @@
-<!-- BEGIN speckit-preset:milestone-driven-dev v1.6.0 -->
+<!-- BEGIN speckit-preset:milestone-driven-dev v1.7.0 -->
 ## 工作流领航提醒（milestone-driven-dev preset）
 
 本项目使用 milestone-driven-dev speckit-preset 管理开发流程。**每次完成用户请求、输出最终回复前**，在回复末尾附上"下一步"提醒（与本项目开发无关的纯闲聊可省略）：
@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 无 `.specify/memory/constitution.md` | 未立项目宪法 | `/speckit.constitution`（有 explore 素材先通读） | — |
 | 无 `.specify/memory/milestones.md` | 未规划里程碑 | `/speckit.milestones init` | `/speckit.prd`（愿景缺失的全新项目） |
-| 无当前 spec（无 `specs/` 或里程碑全 done） | 待启动下一里程碑 | 从 develop 开 `feature/Mx` → `/speckit.prototype gen Mx` | `/speckit.milestones status` / `add` / `revise` |
+| 无当前 spec（无 `specs/` 或里程碑全 done） | 待启动下一里程碑 | 从 develop（或项目配置的集成基线）开 `feature/Mx` → `/speckit.prototype gen Mx` | `/speckit.milestones status` / `add` / `revise` |
 | 当前 spec 的 prototype.md 未冻结且未 skip | UI Demo 未冻结 | 迭代 Demo → `/speckit.prototype freeze` | `/speckit.prototype status`；引擎型可 `skip` |
 | 当前 spec 无 `spec.md` | 待建功能规格 | `/speckit.specify` | — |
 | 有 spec.md、无 `plan.md` | 待技术计划 | `/speckit.plan` | `/speckit.clarify`（规格有歧义先消歧） |
@@ -27,7 +27,7 @@
 | `acceptance-simulation.md` 存在任一 `AI_FAIL` | 验收模拟失败待修复 | 按记录根因选恰好一个入口：`/speckit.clarify` / `/speckit.plan` / `/speckit.tasks` / `/speckit.implement` | 修复后运行 `/speckit.converge` → `/speckit.simulate-acceptance`；新模拟确认无 `AI_FAIL` 后才进入 `/speckit.acceptance` |
 | converge 已报告 `Converged`，无待处理追加任务、无 `implementation-report.md` | 待可选模拟与正式验收 | 可选 `/speckit.simulate-acceptance` → `/speckit.acceptance` | — |
 | 验收清单未全部"通过" | 待人工逐项验收 | 按报告中的操作指南逐项验收并记录 | — |
-| 验收全过、里程碑未置 done | 待发布合流 | `/speckit.release` | — |
+| 验收全过、里程碑未置 done | 待里程碑发布 | `/speckit.release` | — |
 
 标记“需人工”的任务不阻塞 converge；全部 Agent 可执行任务完成后即进入 converge，人工项留到正式验收逐项确认。
 任意状态下，若用户报告 bug，"可选项"追加 `/speckit.hotfix`。

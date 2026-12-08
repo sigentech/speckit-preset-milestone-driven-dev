@@ -25,6 +25,12 @@ $ARGUMENTS
 | `remove` | 移除提醒块 | 是 |
 | `status` | 报告注入状态 | 否 |
 
+## 跨开发环境重新初始化（Windows ↔ macOS）
+
+当项目切换到另一台开发机或另一种操作系统时，在新环境中安装/更新 spec-kit CLI，并在项目根目录重新运行 `specify init --here --integration <agent>`（按当前使用的 Agent 选择 integration），然后运行 `specify preset add` 安装本 preset，最后运行 `/speckit.setup`。`inject` 是幂等升级：仅替换 AGENTS.md 中本 preset 标记块，已有项目规则、里程碑、spec、报告和 Git 分支均保留。不要重新执行 milestones init 来“迁移”项目；继续使用仓库中已提交的 `.specify/` 产物和当前里程碑状态。
+
+在 macOS 上使用 Bash/Zsh 与 Node.js；本 preset 的 brainstorm 可视化伴侣通过 Bash 脚本启动，确保 Node.js 可从 PATH 访问。Windows 可继续使用 Git Bash。两端均应提交并同步 `.specify/`、`AGENTS.md` 及项目源码；忽略机器本地缓存、依赖目录与临时服务状态。
+
 ## 模式：inject（默认）
 
 1. 读取提醒块内容：用 `specify preset resolve agents-reminder-template` 定位（通常为 `.specify/presets/milestone-driven-dev/templates/agents-reminder-template.md`）

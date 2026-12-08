@@ -22,7 +22,7 @@ handoffs:
 1. **里程碑关联**：从 `$ARGUMENTS`（如 `M3 ……`）或 milestones.md status 建议中确定本 spec 属于哪个里程碑 Mx；一个里程碑只对应一个活跃 spec。若该里程碑已有 spec 目录，提示用户确认是修订旧 spec 还是里程碑范围已变（后者先走 milestones revise）。
 2. **目录命名**：`specs/NNN-mX-短名/`——若 `speckit.prototype` 已创建该目录（含 prototype/），**复用之**（不重分配 NNN）；否则新建：NNN 全局递增（扫描 specs/ 取下一序号），X 为里程碑号，短名 2~4 词。示例：`specs/003-m2-retrieval-engine/`。
 3. **分支准备**：
-   - 若远程/本地尚无 `develop`：提示先按工作流文档完成 git 初始化（main/develop）
+   - 若远程/本地尚无 `develop`：提示先按工作流文档完成 Git 初始化（main/develop）；每次功能实现提交仅推送当前 `feature/Mx`，不得因此合并主分支
    - 若 `feature/Mx` 不存在：执行 `git checkout develop && git checkout -b feature/Mx`（执行前向用户说明，用户确认后执行）
    - 若 `feature/Mx` 已存在（恢复中断的里程碑）：`git checkout feature/Mx`，并同步一次 develop（`git merge develop` 或 rebase，冲突时停下请用户处理）
 4. **执行核心 specify 流程**生成 spec.md，但 spec 内容必须满足里程碑约束：

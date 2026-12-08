@@ -1,5 +1,5 @@
 ---
-description: 里程碑发布——验收全过后，feature/Mx 并入 develop 与 main、打 tag、推送远程、回写里程碑状态，并列出新解锁的可并行里程碑。
+description: 里程碑发布——验收全过后，将 feature/Mx 合并到 develop、打 tag 并推送远程；main 仅在明确的正式发布决策时更新、回写里程碑状态，并列出新解锁的可并行里程碑。
 handoffs:
   - label: 规划下一迭代
     agent: speckit.milestones
@@ -8,7 +8,7 @@ handoffs:
 
 ## 目的
 
-把"验收通过的里程碑"安全地合流：feature/Mx → develop → main，留下可回滚的发布点（tag），并把项目状态推进到下一迭代。对应 DevOps 循环中"可工作的软件 → 发布"的一步。
+把"验收通过的里程碑"安全地合流：feature/Mx → develop，留下里程碑发布点（tag）；默认不合并 main，并把项目状态推进到下一迭代。对应 DevOps 循环中"可工作的软件 → 发布"的一步。
 
 ## 用户输入
 
@@ -32,19 +32,17 @@ $ARGUMENTS
    git checkout develop && git pull origin develop
    git merge --no-ff feature/Mx -m "merge: Mx [里程碑名] 并入 develop"
    ~~~
-3. **并入 main**：
+3. **标记里程碑发布**：在 develop 上创建里程碑 tag（版本号规则：`v0.[里程碑号].[该里程碑内修订序号]`）。不切换或合并 main。main 的更新由项目明确的产品发布流程决定。
    ~~~bash
-   git checkout main && git pull origin main
-   git merge --no-ff develop -m "release: Mx [里程碑名]"
-   git tag -a "v0.Mx.0" -m "里程碑 Mx 发布"   # 版本号规则：v0.[里程碑号].[该里程碑内修订序号]
+   git tag -a "v0.Mx.0" -m "里程碑 Mx 发布"
    ~~~
 4. **推送远程**：
    ~~~bash
-   git push origin develop main --tags
+   git push origin develop --tags
    ~~~
 5. **回写状态**：milestones.md 该里程碑状态 → `done`，填完成日期；变更日志记一行
 6. **Demo 归档**：prototype 存在的里程碑——将真实实现的关键界面截图回灌 `prototype/screenshots/`，prototype.md 状态置"已归档（已被实现取代）"，填归档记录。此后 UI 的真相源是真实实现，Demo 仅作历史凭证；后续 UI 调整走 speckit.hotfix 或新里程碑。
-7. **清理建议**：提示用户可删除已合流的 feature/Mx（本地与远程）；若该里程碑后续可能有 bug，保留分支亦可，规则见 speckit.hotfix
+7. **清理建议**：提示用户可删除已合流到 develop 的 feature/Mx（本地与远程）；若该里程碑后续可能有 bug，保留分支亦可，规则见 speckit.hotfix
 8. **报告**：
    - 发布结果（合并提交、tag、推送状态）
    - **新解锁里程碑**：依赖本里程碑且其余依赖均已 done 的里程碑清单（可立即 `speckit.specify`）
@@ -52,6 +50,6 @@ $ARGUMENTS
 
 ## 约束
 
-- 全部合并用 `--no-ff` 保留里程碑边界；禁止 force-push 到 main/develop
+- feature/Mx 合并到 develop 使用 `--no-ff` 保留里程碑边界；默认不合并 main，禁止 force-push 到 main/develop
 - 冒烟验证失败不得并入 main；develop 上修复（或走 hotfix）后再发
 - 发布是单向动作：tag 打后不移动；出问题走 hotfix，不回滚 tag

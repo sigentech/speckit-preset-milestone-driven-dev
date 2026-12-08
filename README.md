@@ -1,6 +1,6 @@
 # Milestone-Driven Development Workflow
 
-![Version](https://img.shields.io/badge/Version-v1.6.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.7.0-blue?style=for-the-badge)
 ![spec-kit](https://img.shields.io/badge/spec--kit-%3E%3D1.0.9-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -12,9 +12,24 @@ A [spec-kit](https://github.com/github/spec-kit) preset that extends spec-driven
 
 | | |
 | --- | --- |
-| Version | 1.6.0 ([CHANGELOG](CHANGELOG.md)) |
+| Version | 1.7.0 ([CHANGELOG](CHANGELOG.md)) |
 | Requires | spec-kit CLI >= 1.0.9 |
 | License | [MIT](LICENSE) |
+
+## Windows and macOS
+
+The workflow artifacts are operating-system independent. On macOS, run spec-kit from your chosen supported agent integration; the optional brainstorm visual companion uses Bash and Node.js (`node` on `PATH`). On Windows, use the Bash environment supported by your agent (the companion script is `.sh`; Git Bash is suitable).
+
+### Moving an active project between Windows and macOS
+
+1. Commit and push the current branch, including `.specify/` workflow artifacts and `AGENTS.md`.
+2. On the new machine, clone the same repository and check out the intended branch.
+3. Install the required CLI/runtime for that machine (spec-kit, the chosen agent, and Node.js if using the visual companion).
+4. Run `specify init --here --integration <agent>` and install/update the preset with `specify preset add --from ...`.
+5. Run `/speckit.setup` to refresh the navigator block. It is safe to rerun and preserves content outside its marked block.
+6. Continue from the committed milestone and spec status. Do not rerun `speckit.milestones init` for migration.
+
+The preset does not store OS-specific progress. Keep milestone plans, specs, reports, and AGENTS.md under version control; keep dependencies, caches, and running server state machine-local.
 
 ## What It Solves
 
@@ -35,7 +50,7 @@ Inside an initialized spec-kit project (after `specify init`):
 
 ~~~bash
 # Option A: install from the GitHub release archive (recommended)
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.6.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
 
 # Option B: install from a local directory (development)
 specify preset add --dev /path/to/speckit-preset-milestone-driven-dev
@@ -62,7 +77,7 @@ git checkout -b develop && git push -u origin develop
 
 # 2. Initialize spec-kit and install this preset
 specify init --here --integration codex      # or claude / copilot, etc.
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.6.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
 
 # 3. Inject the AGENTS.md workflow navigator (agent suggests next steps after every reply)
 /speckit.setup
@@ -111,7 +126,7 @@ flowchart TD
         R --> S{"user ticks each acceptance item"}
         S -->|failed: route by root cause| U
         U --> P
-        S -->|all passed| T["/speckit.release<br/>merge develop+main, tag v0.Mx.0<br/>archive demo, milestone → done"]
+        S -->|all passed| T["/speckit.release<br/>merge feature/Mx into develop, tag v0.Mx.0 (main stays unchanged)<br/>archive demo, milestone → done"]
     end
     T --> V["retrospective<br/>/speckit.milestones add/revise"]
     V --> F
@@ -137,11 +152,11 @@ flowchart TD
 | 9 | speckit.converge | core spec-kit convergence result | appended tasks return to implement; repeat implement → converge until `Converged` |
 | 10 | speckit.simulate-acceptance (optional) | `specs/NNN-mX-slug/acceptance-simulation.md` | keys and criterion fingerprints authenticate; `AI_FAIL` blocks acceptance; stale baseline falls back to manual |
 | 11 | speckit.acceptance | `specs/NNN-mX-slug/implementation-report.md` and push | code is `Converged`; pre/post verification snapshots match; **user ticks every remaining item** |
-| 12 | speckit.release | merge develop+main, tag `v0.Mx.0`, push, archive demo, milestone done | every acceptance item "passed" |
+| 12 | speckit.release | merge feature/Mx into develop, tag `v0.Mx.0` (main unchanged), push, archive demo, milestone done | every acceptance item "passed" |
 
 **Milestone sizing principles**: one milestone delivers one module; independently acceptable; size S ≤1 week / M 1~3 weeks (L requires a written justification); foundations before upper layers. Detail fields include priority (MoSCoW) and user journey (3~7 steps — prototype screen lists and acceptance items derive from it).
 
-**Parallel rule**: mutually independent milestones (same parallel group) may open feature branches simultaneously; merges follow DAG topological order; active feature branches sync once after each new merge into develop.
+**Parallel rule**: mutually independent milestones (same parallel group) may open feature branches simultaneously; merges into develop follow DAG topological order; main is updated only by an explicit product release decision.
 
 ## Key Rules
 
@@ -155,7 +170,7 @@ flowchart TD
 
 **DevOps iteration path**: the milestones file is the "planning board" (add/revise + change log); enhancements to a done milestone always become a new milestone — history is never rewritten; plan the next round after each retrospective. Bypassing milestones to run specify directly is forbidden.
 
-**Dual-path bug fixing**: in development → fix directly on feature/Mx; released single-milestone → `fix/Mx-slug` (→develop+main); cross-milestone/shared-layer → `fix/cross-slug` (→develop+main+all active feature branches; no new milestone until propagation completes); urgent on main → `hotfix/slug`. Iron rules: write the regression test first; minimal change; if a spec error is exposed, feed it back through the rectify routing.
+**Dual-path bug fixing**: in development → fix directly on feature/Mx; released single-milestone → `fix/Mx-slug` (→develop); cross-milestone/shared-layer → `fix/cross-slug` (→develop+all active feature branches; no new milestone until propagation completes); urgent on main → `hotfix/slug`. Iron rules: write the regression test first; minimal change; if a spec error is exposed, feed it back through the rectify routing.
 
 **Implementation and acceptance report**: after converge is clean, formal acceptance generates `implementation-report.md` (implementation overview / automated verification / key decisions / optional simulation status and evidence / **per-item manual acceptance guides** / artifact locator). The report is committed and pushed; release requires every acceptance item "passed".
 
@@ -190,7 +205,7 @@ When upgrading from v1.5.0, the default analysis directory changed. If a project
 │   ├── speckit.implement.md        (override) gates + hand-off to core converge
 │   ├── speckit.simulate-acceptance.md  optional evidence-backed pre-acceptance
 │   ├── speckit.acceptance.md       implementation & acceptance report
-│   ├── speckit.release.md          merge & release (feature/Mx→develop→main)
+│   ├── speckit.release.md          merge & release (feature/Mx→develop; main unchanged by default)
 │   ├── speckit.hotfix.md           dual-path bug fixing
 │   ├── speckit.grill.md            (side) relentless design-tree interview, any stage
 │   └── speckit.brainstorm.md       (side) dialogue-first brainstorm → approved design doc
