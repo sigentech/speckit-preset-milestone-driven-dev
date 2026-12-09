@@ -170,7 +170,7 @@ class PresetContractTests(unittest.TestCase):
         readme_en = self.read("README.md")
         readme_zh = self.read("README.zh-CN.md")
 
-        self.assertIn('version: "1.7.0"', manifest)
+        self.assertIn('version: "1.8.0"', manifest)
         self.assertIn('speckit_version: ">=1.0.9"', manifest)
         self.assertIn(".auxiliary/docs/specs-analysis-repo/", manifest)
         self.assertEqual(manifest.count('type: "command"'), 15)
@@ -178,7 +178,7 @@ class PresetContractTests(unittest.TestCase):
         self.assertIn('name: "speckit.simulate-acceptance"', manifest)
         self.assertIn('name: "acceptance-simulation-template"', manifest)
         for text in (readme_en, readme_zh):
-            self.assertIn("v1.7.0", text)
+            self.assertIn("v1.8.0", text)
             self.assertIn("/speckit.converge", text)
             self.assertIn("/speckit.simulate-acceptance", text)
             self.assertIn(".auxiliary", text)
@@ -541,6 +541,18 @@ class PresetContractTests(unittest.TestCase):
         self.assertIn("证据（文件系统/当前会话）", navigator)
         self.assertNotIn("证据（文件系统）", navigator)
 
+    def test_macos_migration_uses_bash_prerequisite_scripts(self):
+        setup = self.read("commands/speckit.setup.md")
+        navigator = self.read("templates/agents-reminder-template.md")
+        readme_zh = self.read("README.zh-CN.md")
+
+        self.assertIn("--script sh", setup)
+        self.assertIn("check-prerequisites.sh", setup)
+        self.assertIn("也不要跳过前置检查", setup)
+        self.assertIn("禁止调用不兼容 shell 或跳过门禁", navigator)
+        self.assertIn("--script sh", readme_zh)
+        self.assertIn("不要调用 `.ps1` 或跳过检查", readme_zh)
+
     def test_workflow_hands_off_through_converge(self):
         implement = self.read("commands/speckit.implement.md")
         acceptance = self.read("commands/speckit.acceptance.md")
@@ -582,7 +594,7 @@ class PresetContractTests(unittest.TestCase):
             acceptance_preconditions.index("先扫描 `AI_FAIL`"),
         )
 
-        self.assertIn("speckit-preset:milestone-driven-dev v1.7.0", navigator)
+        self.assertIn("speckit-preset:milestone-driven-dev v1.8.0", navigator)
         self.assertIn("/speckit.converge", navigator)
         self.assertIn("/speckit.simulate-acceptance", navigator)
         self.assertIn("需人工", navigator)

@@ -76,6 +76,10 @@
 ### Added
 - 初版：里程碑驱动开发工作流（milestones/specify/analyze/rectify/implement/acceptance/release/hotfix 八命令 + 三模板）
 
+## [1.8.0] - 2026-12-09
+
+- Clarify 等核心 spec-kit 命令在 macOS 使用 Bash prerequisite 脚本；迁移初始化显式选择 `--script sh`，脚本缺失时停止而不跳过检查。
+
 ## [1.7.0] - 2026-12-08
 
 - 增加 macOS 支持，并明确 Windows 与 macOS 间切换开发机后的 preset 重新初始化流程；保留项目已有里程碑与阶段产物。

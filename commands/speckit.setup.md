@@ -27,9 +27,9 @@ $ARGUMENTS
 
 ## 跨开发环境重新初始化（Windows ↔ macOS）
 
-当项目切换到另一台开发机或另一种操作系统时，在新环境中安装/更新 spec-kit CLI，并在项目根目录重新运行 `specify init --here --integration <agent>`（按当前使用的 Agent 选择 integration），然后运行 `specify preset add` 安装本 preset，最后运行 `/speckit.setup`。`inject` 是幂等升级：仅替换 AGENTS.md 中本 preset 标记块，已有项目规则、里程碑、spec、报告和 Git 分支均保留。不要重新执行 milestones init 来“迁移”项目；继续使用仓库中已提交的 `.specify/` 产物和当前里程碑状态。
+当项目切换到另一台开发机或另一种操作系统时，先提交/备份工作区并安装/更新 spec-kit CLI。macOS 重新初始化时运行 `specify init --here --integration <agent> --script sh`（按当前 Agent 选择 integration；`--script sh` 让 spec-kit 生成 `.specify/scripts/bash/` 脚本），Windows 使用其适配的脚本类型。然后运行 `specify preset add` 安装本 preset，最后运行 `/speckit.setup`。初始化后检查 `.specify/scripts/bash/check-prerequisites.sh` 是否存在；迁移工具若未生成该文件，先按 spec-kit 初始化流程补齐 Bash 脚本，不要继续调用 `.ps1`，也不要跳过前置检查。`inject` 是幂等升级：仅替换 AGENTS.md 中本 preset 标记块，已有项目规则、里程碑、spec、报告和 Git 分支均保留。不要重新执行 milestones init 来“迁移”项目；继续使用仓库中已提交的 `.specify/` 产物和当前里程碑状态。
 
-在 macOS 上使用 Bash/Zsh 与 Node.js；本 preset 的 brainstorm 可视化伴侣通过 Bash 脚本启动，确保 Node.js 可从 PATH 访问。Windows 可继续使用 Git Bash。两端均应提交并同步 `.specify/`、`AGENTS.md` 及项目源码；忽略机器本地缓存、依赖目录与临时服务状态。
+在 macOS 上使用 Bash/Zsh 与 Node.js；Clarify、Plan、Tasks、Analyze 等核心命令的前置脚本必须选择 `.specify/scripts/bash/*.sh` 并使用对应参数调用，不得在 macOS 上调用 `.ps1`。若 Bash 版本脚本缺失，停止并提示补齐；不得静默跳过检查。Preset 的 brainstorm 可视化伴侣通过 Bash 脚本启动，确保 Node.js 可从 PATH 访问。Windows 可继续使用 Git Bash。两端均应提交并同步 `.specify/`、`AGENTS.md` 及项目源码；忽略机器本地缓存、依赖目录与临时服务状态。
 
 ## 模式：inject（默认）
 

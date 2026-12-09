@@ -1,7 +1,7 @@
-<!-- BEGIN speckit-preset:milestone-driven-dev v1.7.0 -->
+<!-- BEGIN speckit-preset:milestone-driven-dev v1.8.0 -->
 ## 工作流领航提醒（milestone-driven-dev preset）
 
-本项目使用 milestone-driven-dev speckit-preset 管理开发流程。**每次完成用户请求、输出最终回复前**，在回复末尾附上"下一步"提醒（与本项目开发无关的纯闲聊可省略）：
+本项目使用 milestone-driven-dev speckit-preset 管理开发流程。跨平台规则：macOS/Linux 上核心 spec-kit 命令的 prerequisite 检查使用 `.specify/scripts/bash/*.sh`；Windows 按当前初始化的脚本类型运行。脚本缺失时停止并指导补齐，禁止调用不兼容 shell 或跳过门禁。**每次完成用户请求、输出最终回复前**，在回复末尾附上"下一步"提醒（与本项目开发无关的纯闲聊可省略）：
 
 1. 用下方状态表判定当前环节（自上而下，取首个命中的行；"当前 spec" = `specs/` 下最新且对应里程碑未 done 的目录）。
 2. 输出三部分，总计不超过 8 行：

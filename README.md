@@ -1,6 +1,6 @@
 # Milestone-Driven Development Workflow
 
-![Version](https://img.shields.io/badge/Version-v1.7.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.8.0-blue?style=for-the-badge)
 ![spec-kit](https://img.shields.io/badge/spec--kit-%3E%3D1.0.9-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -12,7 +12,7 @@ A [spec-kit](https://github.com/github/spec-kit) preset that extends spec-driven
 
 | | |
 | --- | --- |
-| Version | 1.7.0 ([CHANGELOG](CHANGELOG.md)) |
+| Version | 1.8.0 ([CHANGELOG](CHANGELOG.md)) |
 | Requires | spec-kit CLI >= 1.0.9 |
 | License | [MIT](LICENSE) |
 
@@ -25,7 +25,7 @@ The workflow artifacts are operating-system independent. On macOS, run spec-kit 
 1. Commit and push the current branch, including `.specify/` workflow artifacts and `AGENTS.md`.
 2. On the new machine, clone the same repository and check out the intended branch.
 3. Install the required CLI/runtime for that machine (spec-kit, the chosen agent, and Node.js if using the visual companion).
-4. Run `specify init --here --integration <agent>` and install/update the preset with `specify preset add --from ...`.
+4. On macOS, initialize with `specify init --here --integration <agent> --script sh` so `.specify/scripts/bash/` is generated; install/update the preset with `specify preset add --from ...`. Core prerequisite checks must use the Bash `.sh` scripts on macOS. If they are missing, regenerate them before continuing; never invoke `.ps1` or skip the checks.
 5. Run `/speckit.setup` to refresh the navigator block. It is safe to rerun and preserves content outside its marked block.
 6. Continue from the committed milestone and spec status. Do not rerun `speckit.milestones init` for migration.
 
@@ -50,7 +50,7 @@ Inside an initialized spec-kit project (after `specify init`):
 
 ~~~bash
 # Option A: install from the GitHub release archive (recommended)
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.8.0.zip
 
 # Option B: install from a local directory (development)
 specify preset add --dev /path/to/speckit-preset-milestone-driven-dev
@@ -77,7 +77,7 @@ git checkout -b develop && git push -u origin develop
 
 # 2. Initialize spec-kit and install this preset
 specify init --here --integration codex      # or claude / copilot, etc.
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.8.0.zip
 
 # 3. Inject the AGENTS.md workflow navigator (agent suggests next steps after every reply)
 /speckit.setup

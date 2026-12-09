@@ -1,6 +1,6 @@
 # Milestone-Driven Development Workflow（里程碑驱动开发工作流）
 
-![Version](https://img.shields.io/badge/Version-v1.7.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.8.0-blue?style=for-the-badge)
 ![spec-kit](https://img.shields.io/badge/spec--kit-%3E%3D1.0.9-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -12,7 +12,7 @@
 
 | | |
 | --- | --- |
-| 版本 | 1.7.0（[CHANGELOG](CHANGELOG.md)） |
+| 版本 | 1.8.0（[CHANGELOG](CHANGELOG.md)） |
 | 要求 | spec-kit CLI >= 1.0.9 |
 | 许可证 | [MIT](LICENSE) |
 
@@ -25,7 +25,7 @@
 1. 提交并推送当前分支，包含 `.specify/` 工作流产物和 `AGENTS.md`。
 2. 在新设备克隆同一仓库并切换到目标分支。
 3. 安装该设备所需的 CLI/运行时（spec-kit、所选 Agent；使用可视化伴侣时还需 Node.js）。
-4. 执行 `specify init --here --integration <agent>`，然后使用 `specify preset add --from ...` 安装或更新 preset。
+4. 在 macOS 上执行 `specify init --here --integration <agent> --script sh`，生成 `.specify/scripts/bash/`；然后用 `specify preset add --from ...` 安装或更新 preset。核心命令的前置检查在 macOS 必须调用 Bash `.sh` 脚本。若脚本缺失，先补齐再继续；不要调用 `.ps1` 或跳过检查。
 5. 运行 `/speckit.setup` 刷新导航提醒块。该命令可重复运行，只替换标记块内内容。
 6. 按已提交的里程碑和 spec 状态继续开发。迁移时不要重新运行 `speckit.milestones init`。
 
@@ -50,7 +50,7 @@ Preset 不保存依赖操作系统的进度。将里程碑计划、规格、报�
 
 ~~~bash
 # 方式 A：从 GitHub 发布包安装（推荐）
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.8.0.zip
 
 # 方式 B：本地目录安装（开发/调试）
 specify preset add --dev /path/to/speckit-preset-milestone-driven-dev
@@ -77,7 +77,7 @@ git checkout -b develop && git push -u origin develop
 
 # 2. 初始化 spec-kit 并安装本 preset
 specify init --here --integration codex      # 或 claude / copilot 等
-specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.7.0.zip
+specify preset add --from https://github.com/sigentech/speckit-preset-milestone-driven-dev/archive/refs/tags/v1.8.0.zip
 
 # 3. 注入 AGENTS.md 工作流领航提醒（Agent 每次回复末尾提示下一步）
 /speckit.setup
